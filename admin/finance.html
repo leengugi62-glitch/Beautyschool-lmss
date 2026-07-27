@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finance | FBHDC Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Admin Panel</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="applications.html" class="sidebar-link"><i class="fa-solid fa-file-pen me-3"></i>Applications</a></li>
+    <li><a href="students.html" class="sidebar-link"><i class="fa-solid fa-users me-3"></i>Students</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="staff.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user me-3"></i>Staff</a></li>
+    <li><a href="finance.html" class="sidebar-link active"><i class="fa-solid fa-chart-line me-3"></i>Finance</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Supplementary</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main">
+  <div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3"><button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><h5 class="mb-0 fw-600">Finance Management</h5></div>
+    <div class="d-flex align-items-center gap-2"><div class="avatar-circle">A</div><div class="fw-600 small">Admin</div></div>
+  </div>
+  <div class="p-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-3 text-center"><h4 class="stat-number" id="totalIncome">0</h4><p class="stat-label mb-0">Total Income</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-3 text-center"><h4 class="stat-number" id="totalExpense">0</h4><p class="stat-label mb-0">Total Expenses</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-3 text-center"><h4 class="stat-number" id="totalSavings">0</h4><p class="stat-label mb-0">Savings</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-3 text-center"><h4 class="stat-number" id="netBalance">0</h4><p class="stat-label mb-0">Net Balance</p></div></div>
+    </div>
+    <!-- ADD TRANSACTION -->
+    <div class="card-box p-4 mb-4">
+      <h6 class="fw-600 mb-3"><i class="fa-solid fa-plus me-2 icon-gold"></i>Add Transaction</h6>
+      <div class="row g-2 align-items-end">
+        <div class="col-md-3"><input type="text" class="form-control" id="txDesc" placeholder="Description *"/></div>
+        <div class="col-md-2"><input type="number" class="form-control" id="txAmount" placeholder="Amount (KSh) *"/></div>
+        <div class="col-md-2">
+          <select class="form-select" id="txType">
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+            <option value="Savings">Savings</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select" id="txCat">
+            <option>Student Fees</option><option>Supplementary Fees</option><option>Registration</option>
+            <option>Staff Salary</option><option>Supplies</option><option>Utilities</option>
+            <option>Maintenance</option><option>Savings</option><option>Other</option>
+          </select>
+        </div>
+        <div class="col-md-2"><input type="date" class="form-control" id="txDate"/></div>
+        <div class="col-md-1"><button class="btn btn-gold w-100" onclick="addTransaction()"><i class="fa-solid fa-plus"></i></button></div>
+      </div>
+    </div>
+    <!-- TABS -->
+    <div class="card-box p-4">
+      <ul class="nav nav-pills mb-3" id="finTabs">
+        <li class="nav-item"><button class="nav-link active" onclick="showTab('all',this)">All</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showTab('Income',this)">Income</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showTab('Expense',this)">Expenses</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showTab('Savings',this)">Savings</button></li>
+      </ul>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light"><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead>
+          <tbody id="finTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('admin')){ window.location.href='../login.html'; }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+document.getElementById('txDate').value=new Date().toISOString().split('T')[0];
+let currentTab='all';
+
+function renderStats(){
+  const fin=DB.getFinance();
+  const income=fin.filter(f=>f.type==='Income').reduce((s,f)=>s+f.amount,0);
+  const expense=fin.filter(f=>f.type==='Expense').reduce((s,f)=>s+f.amount,0);
+  const savings=fin.filter(f=>f.type==='Savings').reduce((s,f)=>s+f.amount,0);
+  document.getElementById('totalIncome').textContent='KSh '+income.toLocaleString();
+  document.getElementById('totalExpense').textContent='KSh '+expense.toLocaleString();
+  document.getElementById('totalSavings').textContent='KSh '+savings.toLocaleString();
+  document.getElementById('netBalance').textContent='KSh '+(income-expense).toLocaleString();
+}
+
+function renderTable(){
+  let fin=DB.getFinance();
+  if(currentTab!=='all') fin=fin.filter(f=>f.type===currentTab);
+  document.getElementById('finTable').innerHTML=fin.map(f=>`
+    <tr>
+      <td>${f.date}</td>
+      <td>${f.desc}</td>
+      <td>${f.category}</td>
+      <td><span class="${f.type==='Income'?'badge-approved':f.type==='Expense'?'badge-rejected':'badge-pending'}">${f.type}</span></td>
+      <td class="${f.type==='Income'?'text-success':f.type==='Expense'?'text-danger':'text-primary'} fw-600">KSh ${f.amount.toLocaleString()}</td>
+    </tr>`).join('');
+  renderStats();
+}
+
+function showTab(tab,btn){
+  currentTab=tab;
+  document.querySelectorAll('#finTabs .nav-link').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+function addTransaction(){
+  const desc=document.getElementById('txDesc').value.trim();
+  const amount=parseFloat(document.getElementById('txAmount').value);
+  const type=document.getElementById('txType').value;
+  const category=document.getElementById('txCat').value;
+  const date=document.getElementById('txDate').value;
+  if(!desc||!amount){ alert('Please fill description and amount!'); return; }
+  DB.addFinance({date,desc,category,type,amount});
+  document.getElementById('txDesc').value='';
+  document.getElementById('txAmount').value='';
+  renderTable();
+  alert('✅ Transaction added!');
+}
+renderTable();
+</script>
+</body>
+</html>

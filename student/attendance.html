@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Attendance | FBHDC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>.sidebar{background:linear-gradient(180deg,#0d0d2e,#1a0050,#3a0080)!important;}</style>
+</head>
+<body><div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Student Portal</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="courses.html" class="sidebar-link"><i class="fa-solid fa-book me-3"></i>My Courses</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>My Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link active"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Retake / Supp</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main"><div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3"><button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><h5 class="mb-0 fw-600">My Attendance</h5></div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="mini-av" style="width:38px;height:38px;font-size:1rem" id="userAvatar">?</div>
+      <div><div class="fw-600 small" id="userName">Loading...</div><div class="text-muted" style="font-size:0.7rem" id="userId"></div></div>
+    </div>
+  </div>
+  <div class="p-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-3 text-center"><h4 class="stat-number" id="attRate">0%</h4><p class="stat-label mb-0">Attendance Rate</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-3 text-center"><h4 class="stat-number" id="presentDays">0</h4><p class="stat-label mb-0">Present</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-3 text-center"><h4 class="stat-number" id="absentDays">0</h4><p class="stat-label mb-0">Absent</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-3 text-center"><h4 class="stat-number" id="leaveDays">0</h4><p class="stat-label mb-0">On Leave</p></div></div>
+    </div>
+    <div id="attWarning" class="d-none alert" style="background:#fff3cd;border-left:4px solid #ffbe0b;border-radius:10px">
+      ⚠️ <strong>Warning:</strong> Your attendance is below the required 75%. Please attend classes regularly.
+    </div>
+    <div class="card-box p-4">
+      <h6 class="fw-600 mb-3"><i class="fa-solid fa-calendar-check me-2 icon-gold"></i>Attendance History</h6>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light"><tr><th>Date</th><th>Unit</th><th>Status</th><th>Remark</th></tr></thead>
+          <tbody id="attTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('student')){ window.location.href='../login.html'; }
+const user=DB.getUser();
+if(user){
+  document.getElementById('userName').textContent=user.name;
+  document.getElementById('userId').textContent=user.id;
+  document.getElementById('userAvatar').textContent=user.name[0];
+}
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+
+const att=DB.getAttendance().filter(a=>a.studentId===user.id);
+const present=att.filter(a=>a.status==="Present").length;
+const absent=att.filter(a=>a.status==="Absent").length;
+const leave=att.filter(a=>a.status==="On Leave").length;
+const rate=att.length?Math.round((present/att.length)*100):0;
+document.getElementById("attRate").textContent=rate+"%";
+document.getElementById("presentDays").textContent=present;
+document.getElementById("absentDays").textContent=absent;
+document.getElementById("leaveDays").textContent=leave;
+if(rate<75&&att.length) document.getElementById("attWarning").classList.remove("d-none");
+document.getElementById("attTable").innerHTML=att.slice().reverse().map(a=>`
+  <tr><td>${a.date}</td><td>${a.unit}</td>
+  <td><span class="att-${a.status.toLowerCase().replace(" ","-")}">${a.status}</span></td>
+  <td>${a.remark||"—"}</td></tr>`).join("")||"<tr><td colspan='4' class='text-center text-muted py-3'>No attendance records yet</td></tr>";
+
+</script>
+</body></html>

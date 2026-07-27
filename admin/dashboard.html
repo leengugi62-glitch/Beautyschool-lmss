@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | FBHDC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Admin Panel</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link active"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="applications.html" class="sidebar-link"><i class="fa-solid fa-file-pen me-3"></i>Applications <span class="badge bg-danger ms-1" id="pendingBadge">0</span></a></li>
+    <li><a href="students.html" class="sidebar-link"><i class="fa-solid fa-users me-3"></i>Students</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="staff.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user me-3"></i>Staff</a></li>
+    <li><a href="finance.html" class="sidebar-link"><i class="fa-solid fa-chart-line me-3"></i>Finance</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Supplementary</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main">
+  <div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h5 class="mb-0 fw-600">Dashboard</h5>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="avatar-circle">A</div>
+      <div><div class="fw-600 small">Admin</div><div class="text-muted" style="font-size:0.7rem">Administrator</div></div>
+    </div>
+  </div>
+  <div class="p-4">
+    <!-- WELCOME -->
+    <div class="welcome-banner p-4 mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-8"><h4 class="mb-1">Welcome back, Admin! 👋</h4><p class="mb-0 opacity-75">Here's what's happening at FBHDC today.</p></div>
+        <div class="col-md-4 text-end"><p class="mb-0 small opacity-75" id="dateStr"></p><p class="mb-0 fw-600" id="timeStr"></p></div>
+      </div>
+    </div>
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-4"><p class="stat-label">Total Students</p><h3 class="stat-number" id="totalStudents">0</h3><small>Active enrolled</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-4"><p class="stat-label">Applications</p><h3 class="stat-number" id="totalApps">0</h3><small id="pendingText">pending review</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-4"><p class="stat-label">Fee Collections</p><h3 class="stat-number" id="totalFees">0</h3><small>Total collected</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-4"><p class="stat-label">Staff Members</p><h3 class="stat-number" id="totalStaff">0</h3><small>Active staff</small></div></div>
+    </div>
+    <!-- RECENT APPLICATIONS + QUICK ACTIONS -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-8">
+        <div class="card-box p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-600 mb-0"><i class="fa-solid fa-file-pen me-2 icon-gold"></i>Recent Applications</h6>
+            <a href="applications.html" class="btn btn-gold btn-sm">View All</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead class="table-light"><tr><th>Name</th><th>Course</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="recentAppsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-box p-4">
+          <h6 class="fw-600 mb-3"><i class="fa-solid fa-bolt me-2 icon-gold"></i>Quick Actions</h6>
+          <a href="applications.html" class="quick-btn"><i class="fa-solid fa-file-pen me-2"></i>Review Applications</a>
+          <a href="students.html" class="quick-btn"><i class="fa-solid fa-user-plus me-2"></i>Manage Students</a>
+          <a href="grades.html" class="quick-btn"><i class="fa-solid fa-star me-2"></i>Enter Grades</a>
+          <a href="attendance.html" class="quick-btn"><i class="fa-solid fa-calendar-check me-2"></i>Mark Attendance</a>
+          <a href="fees.html" class="quick-btn"><i class="fa-solid fa-money-bill me-2"></i>Record Payment</a>
+          <a href="staff.html" class="quick-btn"><i class="fa-solid fa-chalkboard-user me-2"></i>Manage Staff</a>
+          <a href="finance.html" class="quick-btn"><i class="fa-solid fa-chart-line me-2"></i>Finance Overview</a>
+          <a href="graduation.html" class="quick-btn"><i class="fa-solid fa-graduation-cap me-2"></i>Graduation</a>
+        </div>
+      </div>
+    </div>
+    <!-- RECENT ACTIVITY -->
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card-box p-4">
+          <h6 class="fw-600 mb-3"><i class="fa-solid fa-chart-bar me-2 icon-gold"></i>Students Per Course</h6>
+          <div id="courseChart"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-box p-4">
+          <h6 class="fw-600 mb-3"><i class="fa-solid fa-clock-rotate-left me-2 icon-gold"></i>Recent Activity</h6>
+          <ul class="activity-list" id="activityList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('admin')){ window.location.href='../login.html'; }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+function tick(){ const n=new Date(); document.getElementById('dateStr').textContent=n.toDateString(); document.getElementById('timeStr').textContent=n.toLocaleTimeString(); }
+tick(); setInterval(tick,1000);
+
+function load(){
+  const students=DB.getStudents();
+  const apps=DB.getApplications();
+  const fees=DB.getFees();
+  const staff=DB.getStaff();
+  document.getElementById('totalStudents').textContent=students.length;
+  document.getElementById('totalApps').textContent=apps.length;
+  const pending=apps.filter(a=>a.status==='Pending').length;
+  document.getElementById('pendingText').textContent=pending+' pending review';
+  document.getElementById('pendingBadge').textContent=pending;
+  const totalCollected=fees.reduce((s,f)=>s+f.paid,0);
+  document.getElementById('totalFees').textContent='KSh '+totalCollected.toLocaleString();
+  document.getElementById('totalStaff').textContent=staff.length;
+
+  // Recent apps
+  const tbody=document.getElementById('recentAppsTable');
+  const recent=apps.slice(-5).reverse();
+  tbody.innerHTML=recent.map(a=>`
+    <tr>
+      <td><strong>${a.firstName} ${a.lastName}</strong></td>
+      <td>${a.course}</td>
+      <td>${a.date}</td>
+      <td><span class="badge-${a.status.toLowerCase()}">${a.status}</span></td>
+      <td>
+        ${a.status==='Pending'?`<button class="btn btn-xs btn-success me-1" onclick="approveApp(${a.id})">Approve</button><button class="btn btn-xs btn-danger" onclick="rejectApp(${a.id})">Reject</button>`:'<a href="applications.html" class="btn btn-xs btn-outline-secondary">View</a>'}
+      </td>
+    </tr>`).join('');
+
+  // Course chart
+  const courses={};
+  students.forEach(s=>{ courses[s.course]=(courses[s.course]||0)+1; });
+  const max=Math.max(...Object.values(courses),1);
+  document.getElementById('courseChart').innerHTML=Object.entries(courses).map(([c,n])=>`
+    <div class="mb-2"><div class="d-flex justify-content-between mb-1"><span class="small">${c}</span><span class="small fw-600">${n}</span></div>
+    <div class="progress"><div class="progress-bar" style="width:${(n/max)*100}%;background:linear-gradient(135deg,#ff006e,#8338ec)"></div></div></div>`).join('');
+
+  // Activity
+  const acts=[
+    {dot:'bg-success',text:`${students.length} students enrolled`,time:'Today'},
+    {dot:'bg-warning',text:`${pending} applications pending review`,time:'Today'},
+    {dot:'bg-info',text:`KSh ${totalCollected.toLocaleString()} fees collected`,time:'This term'},
+    {dot:'bg-primary',text:`${staff.length} staff members active`,time:'Current'},
+    {dot:'bg-success',text:'System initialized successfully',time:'On startup'}
+  ];
+  document.getElementById('activityList').innerHTML=acts.map(a=>`
+    <li class="activity-item"><div class="act-dot ${a.dot}"></div>
+    <div><p class="mb-0 small">${a.text}</p><span class="text-muted" style="font-size:0.75rem">${a.time}</span></div></li>`).join('');
+}
+
+function approveApp(id){
+  const sid=DB.approveApplication(id);
+  alert(`✅ Application Approved!\nStudent ID: ${sid}\nStudent can now login with:\nID: ${sid}\nPassword: student123`);
+  load();
+}
+function rejectApp(id){
+  if(confirm('Reject this application?')){ DB.rejectApplication(id); load(); }
+}
+load();
+</script>
+</body>
+</html>

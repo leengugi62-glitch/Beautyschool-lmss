@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unit Registration | FBHDC Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Admin Panel</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="applications.html" class="sidebar-link"><i class="fa-solid fa-file-pen me-3"></i>Applications</a></li>
+    <li><a href="students.html" class="sidebar-link"><i class="fa-solid fa-users me-3"></i>Students</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link active"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="staff.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user me-3"></i>Staff</a></li>
+    <li><a href="finance.html" class="sidebar-link"><i class="fa-solid fa-chart-line me-3"></i>Finance</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Supplementary</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main">
+  <div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3"><button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><h5 class="mb-0 fw-600">Unit Registration</h5></div>
+    <div class="d-flex align-items-center gap-2"><div class="avatar-circle">A</div><div class="fw-600 small">Admin</div></div>
+  </div>
+  <div class="p-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-3 text-center"><h4 class="stat-number" id="totalReg">0</h4><p class="stat-label mb-0">Total Registrations</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-3 text-center"><h4 class="stat-number" id="pendingReg">0</h4><p class="stat-label mb-0">Pending</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-3 text-center"><h4 class="stat-number" id="approvedReg">0</h4><p class="stat-label mb-0">Approved</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-3 text-center"><h4 class="stat-number" id="rejectedReg">0</h4><p class="stat-label mb-0">Rejected</p></div></div>
+    </div>
+    <div class="card-box p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-600 mb-0"><i class="fa-solid fa-book-open me-2 icon-gold"></i>Unit Registration Requests</h6>
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control form-control-sm" id="search" placeholder="Search..." oninput="renderTable()" style="width:200px"/>
+          <select class="form-select form-select-sm" id="statusFilter" onchange="renderTable()" style="width:130px">
+            <option value="">All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light"><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Unit</th><th>Term</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="regTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('admin')){ window.location.href='../login.html'; }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+
+function renderTable(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const status=document.getElementById('statusFilter').value;
+  const students=DB.getStudents();
+  let regs=DB.getUnitRegistrations();
+  if(search) regs=regs.filter(r=>`${r.studentId} ${r.studentName} ${r.unit}`.toLowerCase().includes(search));
+  if(status) regs=regs.filter(r=>r.status===status);
+  document.getElementById('totalReg').textContent=DB.getUnitRegistrations().length;
+  document.getElementById('pendingReg').textContent=DB.getUnitRegistrations().filter(r=>r.status==='Pending').length;
+  document.getElementById('approvedReg').textContent=DB.getUnitRegistrations().filter(r=>r.status==='Approved').length;
+  document.getElementById('rejectedReg').textContent=DB.getUnitRegistrations().filter(r=>r.status==='Rejected').length;
+  document.getElementById('regTable').innerHTML=regs.map(r=>`
+    <tr>
+      <td><span class="stu-id">${r.studentId}</span></td>
+      <td><strong>${r.studentName}</strong></td>
+      <td>${r.course}</td>
+      <td>${r.unit} <small class="text-muted">(${r.code||''})</small></td>
+      <td>${r.term}</td>
+      <td>${r.date}</td>
+      <td><span class="badge-${r.status.toLowerCase()}">${r.status}</span></td>
+      <td>
+        ${r.status==='Pending'?`
+        <button class="btn btn-xs btn-success me-1" onclick="approveReg(${r.id})"><i class="fa-solid fa-check"></i> Approve</button>
+        <button class="btn btn-xs btn-danger" onclick="rejectReg(${r.id})"><i class="fa-solid fa-times"></i> Reject</button>`
+        :'<span class="text-muted small">Done</span>'}
+      </td>
+    </tr>`).join('')||'<tr><td colspan="8" class="text-center text-muted py-3">No registrations yet</td></tr>';
+}
+
+function approveReg(id){ DB.approveUnitReg(id); renderTable(); }
+function rejectReg(id){ if(confirm('Reject this registration?')){ DB.rejectUnitReg(id); renderTable(); } }
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unit Registration | FBHDC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>.sidebar{background:linear-gradient(180deg,#0d0d2e,#1a0050,#3a0080)!important;}</style>
+</head>
+<body><div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Student Portal</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="courses.html" class="sidebar-link"><i class="fa-solid fa-book me-3"></i>My Courses</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link active"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>My Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Retake / Supp</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main"><div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3"><button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><h5 class="mb-0 fw-600">Unit Registration</h5></div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="mini-av" style="width:38px;height:38px;font-size:1rem" id="userAvatar">?</div>
+      <div><div class="fw-600 small" id="userName">Loading...</div><div class="text-muted" style="font-size:0.7rem" id="userId"></div></div>
+    </div>
+  </div>
+  <div class="p-4">
+    <div class="welcome-banner p-4 mb-4">
+      <h4 class="mb-1"><i class="fa-solid fa-book-open me-2"></i>Term 2 — 2026 Unit Registration</h4>
+      <p class="mb-0 opacity-75">Select your units and submit for admin approval.</p>
+    </div>
+    <div class="card-box p-4 mb-4">
+      <h6 class="fw-600 mb-3"><i class="fa-solid fa-list me-2 icon-gold"></i>Select Your Units (Max 6)</h6>
+      <div id="unitCards" class="row g-3"></div>
+      <div id="summaryBox" class="d-none mt-4 p-4" style="background:#f9f5ff;border-radius:12px;border:2px solid #e0d0ff">
+        <h6 class="fw-600 mb-3">Selected Units:</h6>
+        <ul id="selectedList" class="list-group mb-3"></ul>
+        <button class="btn btn-gold px-5" onclick="submitReg()"><i class="fa-solid fa-paper-plane me-2"></i>Submit Registration</button>
+      </div>
+    </div>
+    <div class="card-box p-4">
+      <h6 class="fw-600 mb-3"><i class="fa-solid fa-clock-rotate-left me-2 icon-gold"></i>My Registration History</h6>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light"><tr><th>Term</th><th>Unit</th><th>Code</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="regHistory"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('student')){ window.location.href='../login.html'; }
+const user=DB.getUser();
+if(user){
+  document.getElementById('userName').textContent=user.name;
+  document.getElementById('userId').textContent=user.id;
+  document.getElementById('userAvatar').textContent=user.name[0];
+}
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+
+const units=[
+  {code:"HD-201",name:"Hair Cutting Advanced",schedule:"Mon, Wed 8AM",icon:"fa-cut",color:"linear-gradient(135deg,#ff006e,#8338ec)"},
+  {code:"HD-202",name:"Wig Making",schedule:"Tue, Thu 10AM",icon:"fa-wand-magic-sparkles",color:"linear-gradient(135deg,#3a86ff,#0050c8)"},
+  {code:"HD-203",name:"Chemical Treatments",schedule:"Mon, Fri 2PM",icon:"fa-flask",color:"linear-gradient(135deg,#06d6a0,#00a878)"},
+  {code:"HD-204",name:"Braiding Techniques",schedule:"Wed, Fri 9AM",icon:"fa-hands",color:"linear-gradient(135deg,#ffbe0b,#e8a000)"},
+  {code:"HD-205",name:"Hair Business & Marketing",schedule:"Tue 11AM",icon:"fa-briefcase",color:"linear-gradient(135deg,#8338ec,#5a00c8)"},
+  {code:"HD-206",name:"Hair Care & Nutrition",schedule:"Thu, Fri 3PM",icon:"fa-leaf",color:"linear-gradient(135deg,#ff006e,#ffbe0b)"},
+];
+let selected={};
+document.getElementById("unitCards").innerHTML=units.map(u=>`
+  <div class="col-md-6 col-lg-4">
+    <div class="card-box p-4" id="card-${u.code}" onclick="toggleUnit('${u.code}')" style="cursor:pointer;border:2px solid #f0e0ff;transition:all 0.3s">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <div style="width:42px;height:42px;border-radius:10px;background:${u.color};display:flex;align-items:center;justify-content:center;color:#fff"><i class="fa-solid ${u.icon}"></i></div>
+        <span id="chk-${u.code}" style="font-size:1.3rem;color:#ccc"><i class="fa-regular fa-circle"></i></span>
+      </div>
+      <h6 class="fw-700 mb-1">${u.name}</h6>
+      <p class="text-muted small mb-0">Code: ${u.code} &nbsp;|&nbsp; ${u.schedule}</p>
+    </div>
+  </div>`).join("");
+
+function toggleUnit(code){
+  const unit=units.find(u=>u.code===code);
+  if(selected[code]){
+    delete selected[code];
+    document.getElementById("card-"+code).style.borderColor="#f0e0ff";
+    document.getElementById("card-"+code).style.background="#fff";
+    document.getElementById("chk-"+code).innerHTML='<i class="fa-regular fa-circle"></i>';
+    document.getElementById("chk-"+code).style.color="#ccc";
+  } else {
+    if(Object.keys(selected).length>=6){alert("Maximum 6 units allowed!");return;}
+    selected[code]=unit;
+    document.getElementById("card-"+code).style.borderColor="#06d6a0";
+    document.getElementById("card-"+code).style.background="linear-gradient(135deg,#f0fff8,#e8fff5)";
+    document.getElementById("chk-"+code).innerHTML='<i class="fa-solid fa-circle-check"></i>';
+    document.getElementById("chk-"+code).style.color="#06d6a0";
+  }
+  updateSummary();
+}
+
+function updateSummary(){
+  const count=Object.keys(selected).length;
+  if(count>0){
+    document.getElementById("summaryBox").classList.remove("d-none");
+    document.getElementById("selectedList").innerHTML=Object.values(selected).map(u=>`
+      <li class="list-group-item d-flex justify-content-between">
+        <span><i class="fa-solid fa-check-circle text-success me-2"></i>${u.name}</span>
+        <span class="stu-id">${u.code}</span>
+      </li>`).join("");
+  } else {
+    document.getElementById("summaryBox").classList.add("d-none");
+  }
+}
+
+function submitReg(){
+  if(!Object.keys(selected).length){alert("Select at least one unit!");return;}
+  const s=DB.getStudents().find(x=>x.id===user.id);
+  Object.values(selected).forEach(u=>{
+    DB.addUnitRegistration({studentId:user.id,studentName:user.name,course:s?s.course:"—",unit:u.name,code:u.code,term:"Term 2 - 2026"});
+  });
+  document.getElementById("summaryBox").innerHTML=`<div class="text-center p-4" style="background:linear-gradient(135deg,#d1f2eb,#a9dfbf);border-radius:15px"><i class="fa-solid fa-circle-check fa-3x text-success mb-3"></i><h5 class="text-success">Registration Submitted!</h5><p>Your unit registration is awaiting admin approval.</p><a href="dashboard.html" class="btn btn-gold mt-2 px-4">Back to Dashboard</a></div>`;
+  selected={};
+  renderHistory();
+}
+
+function renderHistory(){
+  const regs=DB.getUnitRegistrations().filter(r=>r.studentId===user.id);
+  document.getElementById("regHistory").innerHTML=regs.map(r=>`<tr><td>${r.term}</td><td>${r.unit}</td><td><span class="stu-id">${r.code}</span></td><td>${r.date}</td><td><span class="badge-${r.status.toLowerCase()}">${r.status}</span></td></tr>`).join("")||"<tr><td colspan='5' class='text-center text-muted py-3'>No registrations yet</td></tr>";
+}
+renderHistory();
+
+</script>
+</body></html>

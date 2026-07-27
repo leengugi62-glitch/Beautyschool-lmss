@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance | FBHDC Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Admin Panel</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="applications.html" class="sidebar-link"><i class="fa-solid fa-file-pen me-3"></i>Applications</a></li>
+    <li><a href="students.html" class="sidebar-link"><i class="fa-solid fa-users me-3"></i>Students</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link active"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="staff.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user me-3"></i>Staff</a></li>
+    <li><a href="finance.html" class="sidebar-link"><i class="fa-solid fa-chart-line me-3"></i>Finance</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Supplementary</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main">
+  <div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h5 class="mb-0 fw-600">Attendance Management</h5>
+    </div>
+    <div class="d-flex align-items-center gap-2"><div class="avatar-circle">A</div><div class="fw-600 small">Admin</div></div>
+  </div>
+  <div class="p-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-3 text-center"><h4 class="stat-number" id="presentCount">0</h4><p class="stat-label mb-0">Present Today</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-3 text-center"><h4 class="stat-number" id="absentCount">0</h4><p class="stat-label mb-0">Absent</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-3 text-center"><h4 class="stat-number" id="leaveCount">0</h4><p class="stat-label mb-0">On Leave</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-3 text-center"><h4 class="stat-number" id="rateCount">0%</h4><p class="stat-label mb-0">Attendance Rate</p></div></div>
+    </div>
+    <!-- MARK ATTENDANCE -->
+    <div class="card-box p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h6 class="fw-600 mb-0"><i class="fa-solid fa-calendar-check me-2 icon-gold"></i>Mark Attendance</h6>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <input type="date" class="form-control" id="attDate" style="width:180px"/>
+          <input type="text" class="form-control" id="attUnit" placeholder="Unit name e.g. Hair Cutting" style="width:200px"/>
+          <button class="btn btn-outline-success btn-sm" onclick="markAll('Present')"><i class="fa-solid fa-check-double me-1"></i>All Present</button>
+          <button class="btn btn-outline-danger btn-sm" onclick="markAll('Absent')">All Absent</button>
+          <button class="btn btn-gold" onclick="saveAttendance()"><i class="fa-solid fa-save me-1"></i>Save</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr><th>Student ID</th><th>Name</th><th>Course</th><th>Status</th><th>Remark</th></tr>
+          </thead>
+          <tbody id="attTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- HISTORY -->
+    <div class="card-box p-4">
+      <h6 class="fw-600 mb-3"><i class="fa-solid fa-clock-rotate-left me-2 icon-gold"></i>Attendance History</h6>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light"><tr><th>Date</th><th>Student</th><th>Unit</th><th>Status</th><th>Remark</th></tr></thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('admin')){ window.location.href='../login.html'; }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+
+document.getElementById('attDate').value=new Date().toISOString().split('T')[0];
+
+function renderMarkTable(){
+  const students=DB.getStudents().filter(s=>s.status==='Active');
+  const tbody=document.getElementById('attTable');
+  tbody.innerHTML=students.map(s=>`
+    <tr id="row-${s.id}">
+      <td><span class="stu-id">${s.id}</span></td>
+      <td><div class="d-flex align-items-center gap-2"><div class="mini-av">${s.firstName[0]}</div><strong>${s.firstName} ${s.lastName}</strong></div></td>
+      <td>${s.course}</td>
+      <td>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-success att-btn" data-id="${s.id}" data-status="Present" onclick="setStatus(this)">Present</button>
+          <button class="btn btn-sm btn-outline-danger att-btn" data-id="${s.id}" data-status="Absent" onclick="setStatus(this)">Absent</button>
+          <button class="btn btn-sm btn-outline-warning att-btn" data-id="${s.id}" data-status="On Leave" onclick="setStatus(this)">On Leave</button>
+        </div>
+      </td>
+      <td><input type="text" class="form-control form-control-sm" id="remark-${s.id}" placeholder="Remark (optional)"/></td>
+    </tr>`).join('');
+  updateStats();
+}
+
+const statuses={};
+function setStatus(btn){
+  const id=btn.dataset.id;
+  const status=btn.dataset.status;
+  statuses[id]=status;
+  const row=document.getElementById('row-'+id);
+  row.querySelectorAll('.att-btn').forEach(b=>{
+    b.className='btn btn-sm btn-outline-secondary att-btn';
+    if(b.dataset.status===status){
+      if(status==='Present') b.className='btn btn-sm btn-success att-btn';
+      else if(status==='Absent') b.className='btn btn-sm btn-danger att-btn';
+      else b.className='btn btn-sm btn-warning att-btn';
+    }
+  });
+  updateStats();
+}
+
+function markAll(status){
+  DB.getStudents().filter(s=>s.status==='Active').forEach(s=>{
+    statuses[s.id]=status;
+    const row=document.getElementById('row-'+s.id);
+    if(row) row.querySelectorAll('.att-btn').forEach(b=>{
+      b.className='btn btn-sm btn-outline-secondary att-btn';
+      if(b.dataset.status===status){
+        if(status==='Present') b.className='btn btn-sm btn-success att-btn';
+        else if(status==='Absent') b.className='btn btn-sm btn-danger att-btn';
+        else b.className='btn btn-sm btn-warning att-btn';
+      }
+    });
+  });
+  updateStats();
+}
+
+function updateStats(){
+  const vals=Object.values(statuses);
+  const total=DB.getStudents().filter(s=>s.status==='Active').length;
+  const present=vals.filter(v=>v==='Present').length;
+  const absent=vals.filter(v=>v==='Absent').length;
+  const leave=vals.filter(v=>v==='On Leave').length;
+  document.getElementById('presentCount').textContent=present;
+  document.getElementById('absentCount').textContent=absent;
+  document.getElementById('leaveCount').textContent=leave;
+  document.getElementById('rateCount').textContent=total?Math.round((present/total)*100)+'%':'0%';
+}
+
+function saveAttendance(){
+  const date=document.getElementById('attDate').value;
+  const unit=document.getElementById('attUnit').value||'General';
+  if(!date){ alert('Please select a date!'); return; }
+  const students=DB.getStudents().filter(s=>s.status==='Active');
+  const records=students.map(s=>({
+    studentId:s.id, name:`${s.firstName} ${s.lastName}`,
+    unit, date, status:statuses[s.id]||'Present',
+    remark:document.getElementById('remark-'+s.id)?.value||''
+  }));
+  DB.saveAttendance(records);
+  alert(`✅ Attendance saved for ${records.length} students on ${date}!`);
+  renderHistory();
+}
+
+function renderHistory(){
+  const att=DB.getAttendance().slice().reverse().slice(0,30);
+  const students=DB.getStudents();
+  document.getElementById('historyTable').innerHTML=att.map(a=>`
+    <tr>
+      <td>${a.date}</td>
+      <td><strong>${a.name||a.studentId}</strong></td>
+      <td>${a.unit}</td>
+      <td><span class="att-${a.status.toLowerCase().replace(' ','-')}">${a.status}</span></td>
+      <td>${a.remark||'—'}</td>
+    </tr>`).join('');
+}
+
+renderMarkTable();
+renderHistory();
+</script>
+</body>
+</html>

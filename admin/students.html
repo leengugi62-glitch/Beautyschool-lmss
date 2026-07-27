@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Students | FBHDC Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Admin Panel</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="applications.html" class="sidebar-link"><i class="fa-solid fa-file-pen me-3"></i>Applications</a></li>
+    <li><a href="students.html" class="sidebar-link active"><i class="fa-solid fa-users me-3"></i>Students</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="staff.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user me-3"></i>Staff</a></li>
+    <li><a href="finance.html" class="sidebar-link"><i class="fa-solid fa-chart-line me-3"></i>Finance</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Supplementary</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main">
+  <div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h5 class="mb-0 fw-600">Manage Students</h5>
+    </div>
+    <div class="d-flex align-items-center gap-2"><div class="avatar-circle">A</div><div class="fw-600 small">Admin</div></div>
+  </div>
+  <div class="p-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-3 text-center"><h4 class="stat-number" id="totalS">0</h4><p class="stat-label mb-0">Total Students</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-3 text-center"><h4 class="stat-number" id="activeS">0</h4><p class="stat-label mb-0">Active</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-3 text-center"><h4 class="stat-number" id="suspS">0</h4><p class="stat-label mb-0">Suspended</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-3 text-center"><h4 class="stat-number" id="gradS">0</h4><p class="stat-label mb-0">Graduated</p></div></div>
+    </div>
+    <div class="card-box p-3 mb-4">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4"><input type="text" class="form-control" id="search" placeholder="🔍 Search by name or ID..." oninput="renderTable()"/></div>
+        <div class="col-md-3">
+          <select class="form-select" id="courseFilter" onchange="renderTable()">
+            <option value="">All Courses</option>
+            <option>Hair Dressing</option><option>Beauty Therapy</option><option>Nail Technology</option>
+            <option>Makeup Artistry</option><option>Skin Care</option><option>Barbering</option>
+            <option>Cosmetology</option><option>Hair Coloring</option><option>Braiding & Weaving</option>
+            <option>Eyelash & Brow Styling</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select" id="statusFilter" onchange="renderTable()">
+            <option value="">All Status</option><option>Active</option><option>Suspended</option><option>Graduated</option>
+          </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+          <button class="btn btn-gold flex-fill" data-bs-toggle="modal" data-bs-target="#addModal"><i class="fa-solid fa-user-plus me-1"></i>Add Student</button>
+          <button class="btn btn-outline-secondary" onclick="resetFilters()"><i class="fa-solid fa-rotate-left"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="card-box p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-600 mb-0"><i class="fa-solid fa-users me-2 icon-gold"></i>All Students</h6>
+        <span class="small text-muted" id="countText"></span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr><th>Student ID</th><th>Name</th><th>Course</th><th>Mode</th><th>Phone</th><th>Status</th><th>Admitted</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="studentsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD STUDENT MODAL -->
+<div class="modal fade" id="addModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#06d6a0,#00a878);color:#fff">
+        <h5 class="modal-title"><i class="fa-solid fa-user-plus me-2"></i>Add New Student</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label small fw-600">First Name *</label><input type="text" class="form-control" id="addFirstName" placeholder="First name"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Last Name *</label><input type="text" class="form-control" id="addLastName" placeholder="Last name"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Email</label><input type="email" class="form-control" id="addEmail" placeholder="email@example.com"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Phone *</label><input type="text" class="form-control" id="addPhone" placeholder="+254 700 000 000"/></div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Gender *</label>
+            <select class="form-select" id="addGender"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Course *</label>
+            <select class="form-select" id="addCourse">
+              <option value="">Select Course</option>
+              <option>Hair Dressing</option><option>Beauty Therapy</option><option>Nail Technology</option>
+              <option>Makeup Artistry</option><option>Skin Care</option><option>Barbering</option>
+              <option>Cosmetology</option><option>Hair Coloring</option><option>Braiding & Weaving</option>
+              <option>Eyelash & Brow Styling</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Study Mode *</label>
+            <select class="form-select" id="addMode"><option value="">Select</option><option>Full Time</option><option>Part Time</option><option>Weekend</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Intake Term</label>
+            <select class="form-select" id="addTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Year</label>
+            <select class="form-select" id="addYear"><option>2026</option><option>2027</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Status</label>
+            <select class="form-select" id="addStatus"><option>Active</option><option>Suspended</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-gold" onclick="addStudent()"><i class="fa-solid fa-save me-1"></i>Save Student</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW/EDIT MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#ff006e,#8338ec);color:#fff">
+        <h5 class="modal-title"><i class="fa-solid fa-user me-2"></i>Student Profile</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" id="viewBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-warning" id="suspendBtn" onclick="toggleStatus()"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('admin')){ window.location.href='../login.html'; }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+let currentId=null;
+
+function renderStats(){
+  const s=DB.getStudents();
+  document.getElementById('totalS').textContent=s.length;
+  document.getElementById('activeS').textContent=s.filter(x=>x.status==='Active').length;
+  document.getElementById('suspS').textContent=s.filter(x=>x.status==='Suspended').length;
+  document.getElementById('gradS').textContent=s.filter(x=>x.status==='Graduated').length;
+}
+
+function renderTable(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const course=document.getElementById('courseFilter').value;
+  const status=document.getElementById('statusFilter').value;
+  let students=DB.getStudents();
+  if(search) students=students.filter(s=>`${s.id} ${s.firstName} ${s.lastName}`.toLowerCase().includes(search));
+  if(course) students=students.filter(s=>s.course===course);
+  if(status) students=students.filter(s=>s.status===status);
+  document.getElementById('countText').textContent=`${students.length} student(s)`;
+  const tbody=document.getElementById('studentsTable');
+  tbody.innerHTML=students.map(s=>`
+    <tr>
+      <td><span class="stu-id">${s.id}</span></td>
+      <td><div class="d-flex align-items-center gap-2"><div class="mini-av">${s.firstName[0]}</div><strong>${s.firstName} ${s.lastName}</strong></div></td>
+      <td>${s.course}</td>
+      <td>${s.mode}</td>
+      <td>${s.phone}</td>
+      <td><span class="badge-${s.status.toLowerCase()}">${s.status}</span></td>
+      <td>${s.admittedDate||'—'}</td>
+      <td>
+        <button class="btn btn-xs btn-outline-primary me-1" onclick="viewStudent('${s.id}')"><i class="fa-solid fa-eye"></i></button>
+        <button class="btn btn-xs btn-outline-warning me-1" onclick="editStudent('${s.id}')"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn btn-xs btn-outline-danger" onclick="deleteStudent('${s.id}')"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+  renderStats();
+}
+
+function addStudent(){
+  const fn=document.getElementById('addFirstName').value.trim();
+  const ln=document.getElementById('addLastName').value.trim();
+  const ph=document.getElementById('addPhone').value.trim();
+  const gn=document.getElementById('addGender').value;
+  const co=document.getElementById('addCourse').value;
+  const mo=document.getElementById('addMode').value;
+  if(!fn||!ln||!ph||!gn||!co||!mo){ alert('Please fill all required fields!'); return; }
+  const sid=DB.addStudent({ firstName:fn, lastName:ln, email:document.getElementById('addEmail').value,
+    phone:ph, gender:gn, course:co, mode:mo, status:document.getElementById('addStatus').value,
+    term:document.getElementById('addTerm').value, year:document.getElementById('addYear').value });
+  bootstrap.Modal.getInstance(document.getElementById('addModal')).hide();
+  alert(`✅ Student added successfully!\nStudent ID: ${sid}\nLogin: ${sid} / student123`);
+  ['addFirstName','addLastName','addEmail','addPhone'].forEach(id=>document.getElementById(id).value='');
+  renderTable();
+}
+
+function viewStudent(id){
+  const s=DB.getStudents().find(x=>x.id===id);
+  if(!s) return;
+  currentId=id;
+  document.getElementById('viewBody').innerHTML=`
+    <div class="text-center mb-4">
+      <div class="avatar-circle mx-auto mb-2" style="width:65px;height:65px;font-size:1.6rem">${s.firstName[0]}</div>
+      <h5>${s.firstName} ${s.lastName}</h5>
+      <span class="stu-id">${s.id}</span>&nbsp;&nbsp;<span class="badge-${s.status.toLowerCase()}">${s.status}</span>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Course</small><br><strong>${s.course}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Study Mode</small><br><strong>${s.mode}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Phone</small><br><strong>${s.phone}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Email</small><br><strong>${s.email||'—'}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Gender</small><br><strong>${s.gender||'—'}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Admitted</small><br><strong>${s.admittedDate||'—'}</strong></div></div>
+      <div class="col-12 mt-2 p-3" style="background:#e8f4ff;border-radius:10px;border-left:4px solid #3a86ff">
+        <strong>Login Credentials:</strong><br>
+        Student ID: <strong>${s.id}</strong> &nbsp;|&nbsp; Password: <strong>student123</strong>
+      </div>
+    </div>`;
+  const btn=document.getElementById('suspendBtn');
+  btn.textContent=s.status==='Active'?'Suspend Student':'Activate Student';
+  btn.className=s.status==='Active'?'btn btn-warning':'btn btn-success';
+  new bootstrap.Modal(document.getElementById('viewModal')).show();
+}
+
+function editStudent(id){
+  const s=DB.getStudents().find(x=>x.id===id);
+  if(!s) return;
+  const status=prompt(`Edit status for ${s.firstName} ${s.lastName}\nCurrent: ${s.status}\nEnter new status (Active/Suspended/Graduated):`,s.status);
+  if(status && ['Active','Suspended','Graduated'].includes(status)){ DB.updateStudent(id,{status}); renderTable(); alert('Student updated!'); }
+  else if(status){ alert('Invalid status. Use: Active, Suspended, or Graduated'); }
+}
+
+function deleteStudent(id){
+  const s=DB.getStudents().find(x=>x.id===id);
+  if(!s) return;
+  if(confirm(`Delete student ${s.firstName} ${s.lastName} (${s.id})?\nThis cannot be undone!`)){ DB.deleteStudent(id); renderTable(); alert('Student deleted.'); }
+}
+
+function toggleStatus(){
+  const s=DB.getStudents().find(x=>x.id===currentId);
+  if(!s) return;
+  const newStatus=s.status==='Active'?'Suspended':'Active';
+  DB.updateStudent(currentId,{status:newStatus});
+  bootstrap.Modal.getInstance(document.getElementById('viewModal')).hide();
+  alert(`Student ${newStatus==='Active'?'Activated':'Suspended'} successfully!`);
+  renderTable();
+}
+
+function resetFilters(){ document.getElementById('search').value=''; document.getElementById('courseFilter').value=''; document.getElementById('statusFilter').value=''; renderTable(); }
+renderTable();
+</script>
+</body>
+</html>

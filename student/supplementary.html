@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Retake / Supplementary | FBHDC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>.sidebar{background:linear-gradient(180deg,#0d0d2e,#1a0050,#3a0080)!important;}</style>
+</head>
+<body><div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Student Portal</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="courses.html" class="sidebar-link"><i class="fa-solid fa-book me-3"></i>My Courses</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>My Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="supplementary.html" class="sidebar-link active"><i class="fa-solid fa-rotate me-3"></i>Retake / Supp</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main"><div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3"><button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><h5 class="mb-0 fw-600">Retake / Supplementary</h5></div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="mini-av" style="width:38px;height:38px;font-size:1rem" id="userAvatar">?</div>
+      <div><div class="fw-600 small" id="userName">Loading...</div><div class="text-muted" style="font-size:0.7rem" id="userId"></div></div>
+    </div>
+  </div>
+  <div class="p-4">
+    <div class="welcome-banner p-4 mb-4">
+      <h4 class="mb-1"><i class="fa-solid fa-rotate me-2"></i>Supplementary & Retake Applications</h4>
+      <p class="mb-0 opacity-75">Apply for supplementary exams or unit retakes if you failed a unit. Fees apply.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card-box p-4 mb-4">
+          <h6 class="fw-600 mb-3"><i class="fa-solid fa-file-pen me-2 icon-gold"></i>Apply for Supplementary / Retake</h6>
+          <div id="noFailed" class="text-center py-4">
+            <i class="fa-solid fa-circle-check fa-3x text-success mb-3"></i>
+            <h6 class="text-success">No Failed Units! 🎉</h6>
+            <p class="text-muted small">You have no failed units. Great job!</p>
+          </div>
+          <div id="applyForm" class="d-none">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label small fw-600">Failed Unit</label><select class="form-select" id="failedUnit"></select></div>
+              <div class="col-12"><label class="form-label small fw-600">Application Type</label>
+                <select class="form-select" id="appType" onchange="updateFee()">
+                  <option value="">Select type</option>
+                  <option value="Supplementary">Supplementary Exam (KSh 2,000) — Score 40-49%</option>
+                  <option value="Retake">Full Unit Retake (KSh 5,000) — Score below 40%</option>
+                </select>
+              </div>
+              <div class="col-12"><label class="form-label small fw-600">Reason (Optional)</label><textarea class="form-control" id="failReason" rows="2" placeholder="e.g. I was ill during exams..."></textarea></div>
+              <div class="col-12"><div class="p-3 text-center" style="background:#f9f5ff;border-radius:10px"><strong>Fee: </strong><span id="appFee" class="fw-700 fs-5" style="color:#8338ec">—</span></div></div>
+              <div class="col-12"><button class="btn btn-gold w-100" onclick="submitSuppApp()"><i class="fa-solid fa-paper-plane me-2"></i>Submit Application</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-box p-4" style="background:linear-gradient(135deg,#fdf8e8,#fef3cd);border:2px solid #ffbe0b">
+          <h6 class="fw-700"><i class="fa-solid fa-circle-info me-2" style="color:#856404"></i>Fee Structure</h6>
+          <div class="row g-2 mt-2">
+            <div class="col-6 p-3 text-center" style="background:#fff;border-radius:10px">
+              <h5 style="color:#8338ec">KSh 2,000</h5>
+              <p class="small mb-0"><strong>Supplementary Exam</strong><br>Score: 40-49%</p>
+            </div>
+            <div class="col-6 p-3 text-center" style="background:#fff;border-radius:10px">
+              <h5 style="color:#c0392b">KSh 5,000</h5>
+              <p class="small mb-0"><strong>Full Unit Retake</strong><br>Score below 40%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-box p-4">
+          <h6 class="fw-600 mb-3"><i class="fa-solid fa-clock-rotate-left me-2 icon-gold"></i>My Applications</h6>
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead class="table-light"><tr><th>Unit</th><th>Type</th><th>Score</th><th>Exam Date</th><th>Status</th><th>Result</th></tr></thead>
+              <tbody id="suppTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('student')){ window.location.href='../login.html'; }
+const user=DB.getUser();
+if(user){
+  document.getElementById('userName').textContent=user.name;
+  document.getElementById('userId').textContent=user.id;
+  document.getElementById('userAvatar').textContent=user.name[0];
+}
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+
+const myGrades=DB.getGrades().filter(g=>g.studentId===user.id&&g.grade==="F");
+if(myGrades.length>0){
+  document.getElementById("noFailed").classList.add("d-none");
+  document.getElementById("applyForm").classList.remove("d-none");
+  const sel=document.getElementById("failedUnit");
+  sel.innerHTML="<option value=''>Select failed unit</option>";
+  myGrades.forEach(g=>{ sel.innerHTML+=`<option value="${g.unit}|${g.total}">${g.unit} (Score: ${g.total}%)</option>`; });
+}
+function updateFee(){
+  const type=document.getElementById("appType").value;
+  document.getElementById("appFee").textContent=type==="Supplementary"?"KSh 2,000":type==="Retake"?"KSh 5,000":"—";
+}
+function submitSuppApp(){
+  const unitVal=document.getElementById("failedUnit").value;
+  const type=document.getElementById("appType").value;
+  if(!unitVal||!type){alert("Please select unit and application type!");return;}
+  const [unit,score]=unitVal.split("|");
+  DB.addSupplementary({studentId:user.id,unit,score:parseFloat(score),type,examDate:null,fee:type==="Supplementary"?2000:5000,status:"Pending",newScore:null});
+  alert("✅ Application submitted!\nAdmin will review and contact you.\nFee: "+(type==="Supplementary"?"KSh 2,000":"KSh 5,000"));
+  renderSupp();
+}
+function renderSupp(){
+  const supps=DB.getSupplementary().filter(s=>s.studentId===user.id);
+  document.getElementById("suppTable").innerHTML=supps.map(s=>`
+    <tr>
+      <td>${s.unit}</td>
+      <td><span class="${s.type==="Supplementary"?"badge-pending":"badge-rejected"}">${s.type}</span></td>
+      <td><span class="grade-f">${s.score}%</span></td>
+      <td>${s.examDate||"TBD"}</td>
+      <td><span class="badge-${s.status==="Completed"?"approved":"pending"}">${s.status}</span></td>
+      <td>${s.newScore!=null?`<span class="${s.newScore>=50?"grade-c":"grade-f"}">${s.newScore}%</span>`:"—"}</td>
+    </tr>`).join("")||"<tr><td colspan='6' class='text-center text-muted py-3'>No applications yet</td></tr>";
+}
+renderSupp();
+
+</script>
+</body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Applications | FBHDC Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Admin Panel</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="applications.html" class="sidebar-link active"><i class="fa-solid fa-file-pen me-3"></i>Applications</a></li>
+    <li><a href="students.html" class="sidebar-link"><i class="fa-solid fa-users me-3"></i>Students</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link"><i class="fa-solid fa-star me-3"></i>Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="staff.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user me-3"></i>Staff</a></li>
+    <li><a href="finance.html" class="sidebar-link"><i class="fa-solid fa-chart-line me-3"></i>Finance</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Supplementary</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main">
+  <div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h5 class="mb-0 fw-600">Student Applications</h5>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="avatar-circle">A</div>
+      <div class="fw-600 small">Admin</div>
+    </div>
+  </div>
+  <div class="p-4">
+    <!-- STATS -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-3 text-center"><h4 class="stat-number" id="totalApps">0</h4><p class="stat-label mb-0">Total</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-3 text-center"><h4 class="stat-number" id="pendingApps">0</h4><p class="stat-label mb-0">Pending</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-3 text-center"><h4 class="stat-number" id="approvedApps">0</h4><p class="stat-label mb-0">Approved</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-3 text-center"><h4 class="stat-number" id="rejectedApps">0</h4><p class="stat-label mb-0">Rejected</p></div></div>
+    </div>
+    <!-- FILTER -->
+    <div class="card-box p-3 mb-4">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4"><input type="text" class="form-control" id="searchInput" placeholder="🔍 Search by name or course..." oninput="renderTable()"/></div>
+        <div class="col-md-3">
+          <select class="form-select" id="statusFilter" onchange="renderTable()">
+            <option value="">All Status</option>
+            <option>Pending</option><option>Approved</option><option>Rejected</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" id="courseFilter" onchange="renderTable()">
+            <option value="">All Courses</option>
+            <option>Hair Dressing</option><option>Beauty Therapy</option><option>Nail Technology</option>
+            <option>Makeup Artistry</option><option>Skin Care</option><option>Barbering</option>
+            <option>Cosmetology</option><option>Hair Coloring</option><option>Braiding & Weaving</option>
+            <option>Eyelash & Brow Styling</option>
+          </select>
+        </div>
+        <div class="col-md-2"><button class="btn btn-gold w-100" onclick="resetFilters()"><i class="fa-solid fa-rotate-left me-1"></i>Reset</button></div>
+      </div>
+    </div>
+    <!-- TABLE -->
+    <div class="card-box p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-600 mb-0"><i class="fa-solid fa-file-pen me-2 icon-gold"></i>All Applications</h6>
+        <span class="small text-muted" id="countText"></span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr><th>#</th><th>Name</th><th>Course</th><th>Mode</th><th>Phone</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="appsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#ff006e,#8338ec);color:#fff">
+        <h5 class="modal-title"><i class="fa-solid fa-user me-2"></i>Application Details</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" id="viewBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-success" id="approveBtn" onclick="approveFromModal()"><i class="fa-solid fa-check me-1"></i>Approve</button>
+        <button class="btn btn-danger" id="rejectBtn" onclick="rejectFromModal()"><i class="fa-solid fa-times me-1"></i>Reject</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('admin')){ window.location.href='../login.html'; }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+let currentAppId=null;
+
+function renderStats(){
+  const apps=DB.getApplications();
+  document.getElementById('totalApps').textContent=apps.length;
+  document.getElementById('pendingApps').textContent=apps.filter(a=>a.status==='Pending').length;
+  document.getElementById('approvedApps').textContent=apps.filter(a=>a.status==='Approved').length;
+  document.getElementById('rejectedApps').textContent=apps.filter(a=>a.status==='Rejected').length;
+}
+
+function renderTable(){
+  const search=document.getElementById('searchInput').value.toLowerCase();
+  const status=document.getElementById('statusFilter').value;
+  const course=document.getElementById('courseFilter').value;
+  let apps=DB.getApplications();
+  if(search) apps=apps.filter(a=>`${a.firstName} ${a.lastName} ${a.course}`.toLowerCase().includes(search));
+  if(status) apps=apps.filter(a=>a.status===status);
+  if(course) apps=apps.filter(a=>a.course===course);
+  document.getElementById('countText').textContent=`Showing ${apps.length} record(s)`;
+  const tbody=document.getElementById('appsTable');
+  tbody.innerHTML=apps.map((a,i)=>`
+    <tr>
+      <td>${String(a.id).padStart(3,'0')}</td>
+      <td><div class="d-flex align-items-center gap-2"><div class="mini-av">${a.firstName[0]}</div><strong>${a.firstName} ${a.lastName}</strong></div></td>
+      <td>${a.course}</td>
+      <td>${a.mode}</td>
+      <td>${a.phone}</td>
+      <td>${a.date}</td>
+      <td><span class="badge-${a.status.toLowerCase()}">${a.status}</span></td>
+      <td>
+        <button class="btn btn-xs btn-outline-primary me-1" onclick="viewApp(${a.id})"><i class="fa-solid fa-eye"></i></button>
+        ${a.status==='Pending'?`
+        <button class="btn btn-xs btn-success me-1" onclick="approveApp(${a.id})"><i class="fa-solid fa-check"></i> Approve</button>
+        <button class="btn btn-xs btn-danger" onclick="rejectApp(${a.id})"><i class="fa-solid fa-times"></i> Reject</button>`:''}
+      </td>
+    </tr>`).join('');
+  renderStats();
+}
+
+function viewApp(id){
+  const apps=DB.getApplications();
+  const a=apps.find(x=>x.id===id);
+  if(!a) return;
+  currentAppId=id;
+  document.getElementById('viewBody').innerHTML=`
+    <div class="text-center mb-4">
+      <div class="avatar-circle mx-auto mb-2" style="width:60px;height:60px;font-size:1.5rem">${a.firstName[0]}</div>
+      <h5>${a.firstName} ${a.lastName}</h5>
+      <span class="badge-${a.status.toLowerCase()}">${a.status}</span>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Course</small><br><strong>${a.course}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Study Mode</small><br><strong>${a.mode}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Phone</small><br><strong>${a.phone}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Email</small><br><strong>${a.email||'—'}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Gender</small><br><strong>${a.gender}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Date Applied</small><br><strong>${a.date}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Intake</small><br><strong>${a.term} ${a.year}</strong></div></div>
+      <div class="col-md-6"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Education</small><br><strong>${a.education||'—'}</strong></div></div>
+      <div class="col-12"><div class="p-3" style="background:#f9f5ff;border-radius:10px"><small class="text-muted">Motivation</small><br>${a.motivation||'—'}</div></div>
+    </div>`;
+  const ab=document.getElementById('approveBtn');
+  const rb=document.getElementById('rejectBtn');
+  if(a.status!=='Pending'){ ab.style.display='none'; rb.style.display='none'; }
+  else { ab.style.display=''; rb.style.display=''; }
+  new bootstrap.Modal(document.getElementById('viewModal')).show();
+}
+
+function approveApp(id){
+  if(!confirm('Approve this application? A student account will be created automatically.')) return;
+  const sid=DB.approveApplication(id);
+  alert(`✅ Application Approved!\n\nStudent ID: ${sid}\nStudent can now login with:\nID: ${sid}\nPassword: student123`);
+  renderTable();
+}
+function rejectApp(id){
+  if(!confirm('Reject this application?')) return;
+  DB.rejectApplication(id); renderTable();
+}
+function approveFromModal(){ bootstrap.Modal.getInstance(document.getElementById('viewModal')).hide(); approveApp(currentAppId); }
+function rejectFromModal(){ bootstrap.Modal.getInstance(document.getElementById('viewModal')).hide(); rejectApp(currentAppId); }
+function resetFilters(){ document.getElementById('searchInput').value=''; document.getElementById('statusFilter').value=''; document.getElementById('courseFilter').value=''; renderTable(); }
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grades | FBHDC Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="text-center py-4"><i class="fa-solid fa-scissors fa-2x mb-2" style="color:var(--gold)"></i><div class="brand-title">FBHDC</div><div class="brand-sub">Admin Panel</div></div>
+  <hr style="border-color:rgba(255,255,255,0.1)"/>
+  <ul class="sidebar-nav">
+    <li><a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge me-3"></i>Dashboard</a></li>
+    <li><a href="applications.html" class="sidebar-link"><i class="fa-solid fa-file-pen me-3"></i>Applications</a></li>
+    <li><a href="students.html" class="sidebar-link"><i class="fa-solid fa-users me-3"></i>Students</a></li>
+    <li><a href="unit-reg.html" class="sidebar-link"><i class="fa-solid fa-book-open me-3"></i>Unit Registration</a></li>
+    <li><a href="grades.html" class="sidebar-link active"><i class="fa-solid fa-star me-3"></i>Grades</a></li>
+    <li><a href="attendance.html" class="sidebar-link"><i class="fa-solid fa-calendar-check me-3"></i>Attendance</a></li>
+    <li><a href="fees.html" class="sidebar-link"><i class="fa-solid fa-money-bill me-3"></i>Fees</a></li>
+    <li><a href="staff.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user me-3"></i>Staff</a></li>
+    <li><a href="finance.html" class="sidebar-link"><i class="fa-solid fa-chart-line me-3"></i>Finance</a></li>
+    <li><a href="supplementary.html" class="sidebar-link"><i class="fa-solid fa-rotate me-3"></i>Supplementary</a></li>
+    <li><a href="graduation.html" class="sidebar-link"><i class="fa-solid fa-graduation-cap me-3"></i>Graduation</a></li>
+    <hr style="border-color:rgba(255,255,255,0.1)"/>
+    <li><a href="#" class="sidebar-link text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-3"></i>Logout</a></li>
+  </ul>
+</div>
+<div class="main-content" id="main">
+  <div class="top-nav d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h5 class="mb-0 fw-600">Grades Management</h5>
+    </div>
+    <div class="d-flex align-items-center gap-2"><div class="avatar-circle">A</div><div class="fw-600 small">Admin</div></div>
+  </div>
+  <div class="p-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="stat-card stat-purple p-3 text-center"><h4 class="stat-number" id="totalGrades">0</h4><p class="stat-label mb-0">Grade Records</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-green p-3 text-center"><h4 class="stat-number" id="distinctions">0</h4><p class="stat-label mb-0">Distinctions</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-pink p-3 text-center"><h4 class="stat-number" id="failures">0</h4><p class="stat-label mb-0">Failures</p></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card stat-blue p-3 text-center"><h4 class="stat-number" id="avgScore">0%</h4><p class="stat-label mb-0">Average Score</p></div></div>
+    </div>
+    <div class="card-box p-3 mb-4">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4"><input type="text" class="form-control" id="search" placeholder="🔍 Search by student name or ID..." oninput="renderTable()"/></div>
+        <div class="col-md-3">
+          <select class="form-select" id="termFilter" onchange="renderTable()">
+            <option value="">All Terms</option><option>Term 1 - 2026</option><option>Term 2 - 2026</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" id="gradeFilter" onchange="renderTable()">
+            <option value="">All Grades</option><option>A</option><option>B</option><option>C</option><option>D</option><option>F</option>
+          </select>
+        </div>
+        <div class="col-md-2"><button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#addGradeModal"><i class="fa-solid fa-plus me-1"></i>Enter Grade</button></div>
+      </div>
+    </div>
+    <div class="card-box p-4">
+      <h6 class="fw-600 mb-3"><i class="fa-solid fa-star me-2 icon-gold"></i>Grade Records</h6>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr><th>Student ID</th><th>Name</th><th>Unit</th><th>Term</th><th>Theory</th><th>Practical</th><th>Assignment</th><th>Total</th><th>Grade</th><th>Remarks</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="gradesTable"></tbody>
+        </table>
+      </div>
+      <div class="mt-3 p-3" style="background:#f9f5ff;border-radius:10px">
+        <strong>Grade Key:</strong>&nbsp;
+        <span class="grade-a me-2">A 80-100 Distinction</span>
+        <span class="grade-b me-2">B 70-79 Credit</span>
+        <span class="grade-c me-2">C 60-69 Pass</span>
+        <span class="grade-d me-2">D 50-59 Borderline</span>
+        <span class="grade-f">F Below 50 Fail</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD GRADE MODAL -->
+<div class="modal fade" id="addGradeModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:linear-gradient(135deg,#ff006e,#8338ec);color:#fff">
+        <h5 class="modal-title"><i class="fa-solid fa-star me-2"></i>Enter Grade</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small fw-600">Student *</label>
+            <select class="form-select" id="gradeStudent"><option value="">Select Student</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label small fw-600">Unit Name *</label><input type="text" class="form-control" id="gradeUnit" placeholder="e.g. Hair Cutting Basics"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Unit Code *</label><input type="text" class="form-control" id="gradeCode" placeholder="e.g. HD-101"/></div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Term *</label>
+            <select class="form-select" id="gradeTerm"><option>Term 1 - 2026</option><option>Term 2 - 2026</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label small fw-600">Theory Score (0-100)</label><input type="number" class="form-control" id="gradeTheory" min="0" max="100" oninput="calcGrade()"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Practical Score (0-100)</label><input type="number" class="form-control" id="gradePractical" min="0" max="100" oninput="calcGrade()"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Assignment Score (0-100)</label><input type="number" class="form-control" id="gradeAssignment" min="0" max="100" oninput="calcGrade()"/></div>
+          <div class="col-12">
+            <div class="p-3 text-center" style="background:#f9f5ff;border-radius:10px;border:2px dashed #e0d0ff">
+              <span class="fw-600">Total: </span><span id="totalPreview" class="fw-700 fs-5">—</span>&nbsp;&nbsp;
+              <span class="fw-600">Grade: </span><span id="gradePreview">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-gold" onclick="saveGrade()"><i class="fa-solid fa-save me-1"></i>Save Grade</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+if(!DB.isLoggedIn('admin')){ window.location.href='../login.html'; }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('main').classList.toggle('expanded'); }
+function logout(){ DB.logout(); window.location.href='../login.html'; }
+
+function calcGrade(){
+  const t=parseFloat(document.getElementById('gradeTheory').value)||0;
+  const p=parseFloat(document.getElementById('gradePractical').value)||0;
+  const a=parseFloat(document.getElementById('gradeAssignment').value)||0;
+  const total=Math.round((t+p+a)/3);
+  document.getElementById('totalPreview').textContent=total+'%';
+  let g='',cl='';
+  if(total>=80){g='A';cl='grade-a';}
+  else if(total>=70){g='B';cl='grade-b';}
+  else if(total>=60){g='C';cl='grade-c';}
+  else if(total>=50){g='D';cl='grade-d';}
+  else{g='F';cl='grade-f';}
+  document.getElementById('gradePreview').innerHTML=`<span class="${cl}">${g}</span>`;
+  return {total,g};
+}
+
+function renderStats(){
+  const grades=DB.getGrades();
+  document.getElementById('totalGrades').textContent=grades.length;
+  document.getElementById('distinctions').textContent=grades.filter(g=>g.grade==='A').length;
+  document.getElementById('failures').textContent=grades.filter(g=>g.grade==='F').length;
+  const avg=grades.length?Math.round(grades.reduce((s,g)=>s+g.total,0)/grades.length):0;
+  document.getElementById('avgScore').textContent=avg+'%';
+}
+
+function renderTable(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const term=document.getElementById('termFilter').value;
+  const grade=document.getElementById('gradeFilter').value;
+  const students=DB.getStudents();
+  let grades=DB.getGrades();
+  if(search) grades=grades.filter(g=>{
+    const s=students.find(x=>x.id===g.studentId);
+    return g.studentId.toLowerCase().includes(search)||(s&&`${s.firstName} ${s.lastName}`.toLowerCase().includes(search));
+  });
+  if(term) grades=grades.filter(g=>g.term===term);
+  if(grade) grades=grades.filter(g=>g.grade===grade);
+  const tbody=document.getElementById('gradesTable');
+  tbody.innerHTML=grades.map(g=>{
+    const s=students.find(x=>x.id===g.studentId);
+    const name=s?`${s.firstName} ${s.lastName}`:'Unknown';
+    return `<tr>
+      <td><span class="stu-id">${g.studentId}</span></td>
+      <td>${name}</td>
+      <td>${g.unit} <small class="text-muted">(${g.code})</small></td>
+      <td>${g.term}</td>
+      <td>${g.theory}</td><td>${g.practical}</td><td>${g.assignment}</td>
+      <td><strong>${g.total}%</strong></td>
+      <td><span class="grade-${g.grade.toLowerCase()}">${g.grade}</span></td>
+      <td>${g.remarks}</td>
+      <td>
+        <button class="btn btn-xs btn-outline-danger" onclick="deleteGrade('${g.studentId}','${g.code}','${g.term}')"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+  renderStats();
+}
+
+function saveGrade(){
+  const sid=document.getElementById('gradeStudent').value;
+  const unit=document.getElementById('gradeUnit').value.trim();
+  const code=document.getElementById('gradeCode').value.trim();
+  const term=document.getElementById('gradeTerm').value;
+  const theory=parseFloat(document.getElementById('gradeTheory').value)||0;
+  const practical=parseFloat(document.getElementById('gradePractical').value)||0;
+  const assignment=parseFloat(document.getElementById('gradeAssignment').value)||0;
+  if(!sid||!unit||!code){ alert('Please fill all required fields!'); return; }
+  const {total,g}=calcGrade();
+  const remarks=g==='A'?'Distinction':g==='B'?'Credit':g==='C'?'Pass':g==='D'?'Borderline':'Fail';
+  DB.saveGrade({studentId:sid,unit,code,term,theory,practical,assignment,total,grade:g,remarks});
+  bootstrap.Modal.getInstance(document.getElementById('addGradeModal')).hide();
+  alert(`Grade saved! ${g==='F'?'\n⚠️ Student failed — consider assigning supplementary exam.':''}`);
+  renderTable();
+}
+
+function deleteGrade(sid,code,term){
+  if(confirm('Delete this grade record?')){ DB.deleteGrade(sid,code,term); renderTable(); }
+}
+
+// Populate student dropdown
+function populateStudents(){
+  const sel=document.getElementById('gradeStudent');
+  sel.innerHTML='<option value="">Select Student</option>';
+  DB.getStudents().forEach(s=>{ sel.innerHTML+=`<option value="${s.id}">${s.id} — ${s.firstName} ${s.lastName}</option>`; });
+}
+document.getElementById('addGradeModal').addEventListener('show.bs.modal',populateStudents);
+renderTable();
+</script>
+</body>
+</html>

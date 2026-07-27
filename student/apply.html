@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply | FBHDC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--pink:#e91e8c;--gold:#c9a84c;--purple:#8338ec;}
+    body{font-family:'Poppins',sans-serif;background:#fdf6f0;}
+    .navbar{background:#111;padding:12px 0;}
+    .brand-title{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem;}
+    .apply-header{background:linear-gradient(135deg,#ff006e,#8338ec,#3a86ff);background-size:200% 200%;animation:grad 6s ease infinite;padding:50px 0;text-align:center;color:#fff;}
+    @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .step-pill{background:#e0d0ff;color:#888;border-radius:30px;padding:8px 18px;font-size:0.8rem;font-weight:500;cursor:default;}
+    .step-pill.active{background:linear-gradient(135deg,#ff006e,#8338ec);color:#fff;font-weight:600;}
+    .apply-card{background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.1);padding:40px;}
+    .form-control,.form-select{border-color:#e0d0ff;border-radius:10px;padding:10px 14px;}
+    .form-control:focus,.form-select:focus{border-color:#8338ec;box-shadow:0 0 0 3px rgba(131,56,236,0.1);}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),#e8c96a);color:#111;border:none;border-radius:30px;font-weight:600;padding:10px 30px;transition:all 0.3s;}
+    .btn-gold:hover{background:linear-gradient(135deg,#ff006e,#8338ec);color:#fff;}
+    .course-card{border:2px solid #e0d0ff;border-radius:12px;cursor:pointer;transition:all 0.3s;padding:15px;text-align:center;}
+    .course-card:hover,.course-card.selected{border-color:#ff006e;background:linear-gradient(135deg,#fff0f8,#f0e0ff);}
+    .review-item{background:#f9f5ff;border-radius:8px;padding:10px;border:1px solid #e0d0ff;}
+    .step-title{font-family:'Playfair Display',serif;color:#1a1a1a;border-bottom:2px solid #f0e0ea;padding-bottom:10px;margin-bottom:20px;}
+    .icon-gold{color:var(--gold);}
+    .footer{background:#1a1a2e;color:var(--gold);padding:15px;text-align:center;}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-dark px-4">
+  <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+    <i class="fa-solid fa-scissors fa-lg" style="color:var(--gold)"></i>
+    <div><div class="brand-title">FBHDC</div></div>
+  </a>
+  <a href="../index.html" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-arrow-left me-1"></i>Back</a>
+</nav>
+<div class="apply-header">
+  <p style="letter-spacing:3px;font-size:0.85rem;text-transform:uppercase;color:rgba(255,255,255,0.8)">Join Our College</p>
+  <h1 style="font-family:'Playfair Display',serif;font-size:2.2rem">Student Application Form</h1>
+  <p style="color:rgba(255,255,255,0.8)">Fill in all details to apply for admission at FBHDC</p>
+</div>
+<!-- STEPS -->
+<div class="container my-4">
+  <div class="d-flex justify-content-center gap-2 flex-wrap" id="stepPills">
+    <div class="step-pill active" id="pill1">1. Personal Info</div>
+    <div class="step-pill" id="pill2">2. Course</div>
+    <div class="step-pill" id="pill3">3. Education</div>
+    <div class="step-pill" id="pill4">4. Review & Submit</div>
+  </div>
+</div>
+<section class="pb-5">
+  <div class="container">
+    <div class="apply-card">
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <h5 class="step-title"><i class="fa-solid fa-user me-2 icon-gold"></i>Personal Information</h5>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label small fw-600">First Name *</label><input type="text" class="form-control" id="s1_fn" placeholder="First name"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Last Name *</label><input type="text" class="form-control" id="s1_ln" placeholder="Last name"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Phone Number *</label><input type="tel" class="form-control" id="s1_phone" placeholder="+254 700 000 000"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Email Address</label><input type="email" class="form-control" id="s1_email" placeholder="email@example.com"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Date of Birth *</label><input type="date" class="form-control" id="s1_dob"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Gender *</label>
+            <select class="form-select" id="s1_gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+          <div class="col-md-6"><label class="form-label small fw-600">National ID / Birth Certificate *</label><input type="text" class="form-control" id="s1_nid" placeholder="ID Number"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Nationality *</label><input type="text" class="form-control" id="s1_nat" placeholder="e.g. Kenyan"/></div>
+          <div class="col-12"><label class="form-label small fw-600">Home Address *</label><textarea class="form-control" id="s1_addr" rows="2" placeholder="Your full home address"></textarea></div>
+          <div class="col-md-6"><label class="form-label small fw-600">County *</label>
+            <select class="form-select" id="s1_county">
+              <option value="">Select County</option>
+              <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Eldoret</option><option>Thika</option><option>Nyeri</option><option>Meru</option><option>Kisii</option><option>Kakamega</option><option>Other</option>
+            </select>
+          </div>
+          <div class="col-md-6"><label class="form-label small fw-600">Town</label><input type="text" class="form-control" id="s1_town" placeholder="e.g. Westlands"/></div>
+          <div class="col-12 mt-2"><h6 class="fw-700" style="color:#8338ec"><i class="fa-solid fa-phone-volume me-2"></i>Emergency Contact</h6><hr style="border-color:#e0d0ff"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Emergency Contact Name *</label><input type="text" class="form-control" id="s1_emname" placeholder="Parent / Guardian full name"/></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Relationship *</label>
+            <select class="form-select" id="s1_emrel"><option value="">Select</option><option>Parent</option><option>Guardian</option><option>Sibling</option><option>Spouse</option><option>Relative</option><option>Friend</option></select></div>
+          <div class="col-md-6"><label class="form-label small fw-600">Emergency Phone *</label><input type="tel" class="form-control" id="s1_emphone" placeholder="+254 700 000 000"/></div>
+        </div>
+        <div class="d-flex justify-content-end mt-4">
+          <button class="btn btn-gold" onclick="nextStep(1)">Next <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" class="d-none">
+        <h5 class="step-title"><i class="fa-solid fa-book-open me-2 icon-gold"></i>Course Selection</h5>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Preferred Course *</label>
+            <select class="form-select" id="s2_course">
+              <option value="">Select a course</option>
+              <option>Beauty Therapy</option><option>Hair Dressing</option><option>Nail Technology</option>
+              <option>Makeup Artistry</option><option>Skin Care</option><option>Braiding & Weaving</option>
+              <option>Hair Coloring</option><option>Barbering</option><option>Eyelash & Brow Styling</option><option>Cosmetology</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Study Mode *</label>
+            <select class="form-select" id="s2_mode"><option value="">Select</option><option>Full Time</option><option>Part Time</option><option>Weekend</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Intake Term *</label>
+            <select class="form-select" id="s2_term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Intake Year *</label>
+            <select class="form-select" id="s2_year"><option>2026</option><option>2027</option></select>
+          </div>
+          <div class="col-12"><label class="form-label small fw-600">Why do you want to join FBHDC? *</label><textarea class="form-control" id="s2_motivation" rows="4" placeholder="Tell us why you want to study here and what you hope to achieve..."></textarea></div>
+        </div>
+        <p class="fw-600 mb-3">Or click a course to select:</p>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Hair Dressing',this)"><i class="fa-solid fa-cut fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Hair Dressing</p></div></div>
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Beauty Therapy',this)"><i class="fa-solid fa-spa fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Beauty Therapy</p></div></div>
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Makeup Artistry',this)"><i class="fa-solid fa-face-smile fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Makeup Artistry</p></div></div>
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Nail Technology',this)"><i class="fa-solid fa-hand-sparkles fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Nail Technology</p></div></div>
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Skin Care',this)"><i class="fa-solid fa-leaf fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Skin Care</p></div></div>
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Barbering',this)"><i class="fa-solid fa-user fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Barbering</p></div></div>
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Cosmetology',this)"><i class="fa-solid fa-star fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Cosmetology</p></div></div>
+          <div class="col-6 col-md-3"><div class="course-card" onclick="pickCourse('Braiding & Weaving',this)"><i class="fa-solid fa-hands fa-xl mb-2 icon-gold"></i><p class="small mb-0 fw-600">Braiding & Weaving</p></div></div>
+        </div>
+        <div class="d-flex justify-content-between mt-4">
+          <button class="btn btn-outline-secondary" onclick="prevStep(2)"><i class="fa-solid fa-arrow-left me-2"></i>Back</button>
+          <button class="btn btn-gold" onclick="nextStep(2)">Next <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step3" class="d-none">
+        <h5 class="step-title"><i class="fa-solid fa-graduation-cap me-2 icon-gold"></i>Education & Background</h5>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Highest Education Level *</label>
+            <select class="form-select" id="s3_edu">
+              <option value="">Select</option><option>Primary School Certificate</option><option>KCSE Certificate</option>
+              <option>Certificate</option><option>Diploma</option><option>Degree</option><option>Other</option>
+            </select>
+          </div>
+          <div class="col-md-6"><label class="form-label small fw-600">Last School Attended</label><input type="text" class="form-control" id="s3_school" placeholder="e.g. Nairobi Girls High School"/></div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">KCSE Grade</label>
+            <select class="form-select" id="s3_grade">
+              <option value="">Select</option><option>A</option><option>A-</option><option>B+</option><option>B</option>
+              <option>B-</option><option>C+</option><option>C</option><option>C-</option><option>D+</option><option>D</option><option>N/A</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Who will pay your fees? *</label>
+            <select class="form-select" id="s3_sponsor">
+              <option value="">Select</option><option>Self Sponsored</option><option>Parent / Guardian</option>
+              <option>Government Bursary</option><option>NGO / Scholarship</option><option>Employer Sponsored</option><option>Loan</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">Previous Beauty/Hair Training?</label>
+            <select class="form-select" id="s3_prev"><option>No</option><option>Yes</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-600">How did you hear about us?</label>
+            <select class="form-select" id="s3_ref">
+              <option>Social Media</option><option>Friend / Family</option><option>Google</option><option>Radio / TV</option><option>Walk-in</option>
+            </select>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between mt-4">
+          <button class="btn btn-outline-secondary" onclick="prevStep(3)"><i class="fa-solid fa-arrow-left me-2"></i>Back</button>
+          <button class="btn btn-gold" onclick="nextStep(3)">Review <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 4 REVIEW -->
+      <div id="step4" class="d-none">
+        <h5 class="step-title"><i class="fa-solid fa-clipboard-check me-2 icon-gold"></i>Review & Submit</h5>
+        <div id="reviewContent" class="row g-3 mb-4"></div>
+        <!-- DECLARATIONS -->
+        <div class="p-4 mb-4" style="background:#f9f5ff;border-radius:15px;border:2px solid #e0d0ff">
+          <h6 class="fw-700 mb-3"><i class="fa-solid fa-shield-halved me-2 icon-gold"></i>Declarations</h6>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="dec1"/><label class="form-check-label small" for="dec1">I declare that all information is true, accurate and complete.</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="dec2"/><label class="form-check-label small" for="dec2">I agree to abide by all FBHDC rules and regulations.</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="dec3"/><label class="form-check-label small" for="dec3">I consent to FBHDC using my information for admission purposes.</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="dec4"/><label class="form-check-label small" for="dec4">I understand that submitting does not guarantee admission.</label></div>
+        </div>
+        <div class="d-flex justify-content-between">
+          <button class="btn btn-outline-secondary" onclick="prevStep(4)"><i class="fa-solid fa-arrow-left me-2"></i>Back</button>
+          <button class="btn btn-gold px-5" onclick="submitApp()"><i class="fa-solid fa-paper-plane me-2"></i>Submit Application</button>
+        </div>
+        <!-- SUCCESS -->
+        <div id="successBox" class="d-none mt-4 p-5 text-center" style="background:linear-gradient(135deg,#d1f2eb,#a9dfbf);border-radius:20px;border:2px solid #06d6a0">
+          <i class="fa-solid fa-circle-check fa-4x mb-3" style="color:#06d6a0"></i>
+          <h4 class="text-success">Application Submitted Successfully! 🎉</h4>
+          <p>Your application is under review. We will contact you within <strong>3-5 working days.</strong></p>
+          <div class="p-3 mb-3" style="background:#fff;border-radius:10px">
+            <p class="mb-1 small"><strong>Application Reference:</strong> <span id="refNum" style="color:#8338ec;font-weight:700"></span></p>
+          </div>
+          <p>📞 <strong>+254 700 000 000</strong> &nbsp;|&nbsp; 📧 <strong>admissions@fbhdc.ac.ke</strong></p>
+          <a href="../index.html" class="btn btn-gold mt-2 px-5"><i class="fa-solid fa-home me-2"></i>Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer"><p class="mb-0 small">&copy; 2026 Fatuma Beauty & Hair Dressing College. All rights reserved.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../db.js"></script>
+<script>
+let curStep=1;
+function nextStep(step){
+  if(step===1){
+    if(!document.getElementById('s1_fn').value||!document.getElementById('s1_ln').value||!document.getElementById('s1_phone').value||!document.getElementById('s1_gender').value||!document.getElementById('s1_nat').value||!document.getElementById('s1_emname').value||!document.getElementById('s1_emphone').value||!document.getElementById('s1_emrel').value){alert('Please fill all required fields!');return;}
+  }
+  if(step===2){
+    if(!document.getElementById('s2_course').value||!document.getElementById('s2_mode').value||!document.getElementById('s2_motivation').value){alert('Please fill all required fields!');return;}
+  }
+  if(step===3){
+    if(!document.getElementById('s3_edu').value||!document.getElementById('s3_sponsor').value){alert('Please fill all required fields!');return;}
+    buildReview();
+  }
+  document.getElementById('step'+step).classList.add('d-none');
+  document.getElementById('step'+(step+1)).classList.remove('d-none');
+  document.getElementById('pill'+step).classList.remove('active');
+  document.getElementById('pill'+(step+1)).classList.add('active');
+  curStep=step+1;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevStep(step){
+  document.getElementById('step'+step).classList.add('d-none');
+  document.getElementById('step'+(step-1)).classList.remove('d-none');
+  document.getElementById('pill'+step).classList.remove('active');
+  document.getElementById('pill'+(step-1)).classList.add('active');
+  curStep=step-1;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function pickCourse(name,el){
+  document.getElementById('s2_course').value=name;
+  document.querySelectorAll('.course-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function buildReview(){
+  const fields=[
+    ['Full Name',document.getElementById('s1_fn').value+' '+document.getElementById('s1_ln').value],
+    ['Phone',document.getElementById('s1_phone').value],
+    ['Email',document.getElementById('s1_email').value||'—'],
+    ['Gender',document.getElementById('s1_gender').value],
+    ['National ID',document.getElementById('s1_nid').value||'—'],
+    ['County',document.getElementById('s1_county').value||'—'],
+    ['Emergency Contact',document.getElementById('s1_emname').value],
+    ['Emergency Phone',document.getElementById('s1_emphone').value],
+    ['Course',document.getElementById('s2_course').value],
+    ['Study Mode',document.getElementById('s2_mode').value],
+    ['Intake',document.getElementById('s2_term').value+' '+document.getElementById('s2_year').value],
+    ['Education',document.getElementById('s3_edu').value],
+    ['Fees Sponsor',document.getElementById('s3_sponsor').value],
+  ];
+  document.getElementById('reviewContent').innerHTML=fields.map(([l,v])=>`
+    <div class="col-md-6"><div class="review-item"><small class="text-muted">${l}</small><br><strong>${v||'—'}</strong></div></div>`).join('');
+}
+function submitApp(){
+  if(!document.getElementById('dec1').checked||!document.getElementById('dec2').checked||!document.getElementById('dec3').checked||!document.getElementById('dec4').checked){alert('Please tick all declarations!');return;}
+  const app={
+    firstName:document.getElementById('s1_fn').value,
+    lastName:document.getElementById('s1_ln').value,
+    phone:document.getElementById('s1_phone').value,
+    email:document.getElementById('s1_email').value,
+    gender:document.getElementById('s1_gender').value,
+    nationalId:document.getElementById('s1_nid').value,
+    nationality:document.getElementById('s1_nat').value,
+    address:document.getElementById('s1_addr').value,
+    county:document.getElementById('s1_county').value,
+    emergencyName:document.getElementById('s1_emname').value,
+    emergencyPhone:document.getElementById('s1_emphone').value,
+    emergencyRelation:document.getElementById('s1_emrel').value,
+    course:document.getElementById('s2_course').value,
+    mode:document.getElementById('s2_mode').value,
+    term:document.getElementById('s2_term').value,
+    year:document.getElementById('s2_year').value,
+    motivation:document.getElementById('s2_motivation').value,
+    education:document.getElementById('s3_edu').value,
+    sponsor:document.getElementById('s3_sponsor').value,
+  };
+  const id=DB.addApplication(app);
+  const ref='FBHDC-APP-'+Date.now().toString().slice(-6);
+  document.getElementById('refNum').textContent=ref;
+  document.querySelectorAll('#step4 > *:not(#successBox)').forEach(el=>el.style.display='none');
+  document.getElementById('successBox').classList.remove('d-none');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
